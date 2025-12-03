@@ -1,0 +1,167 @@
+:root {
+    /* Light Mode */
+    --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-border: rgba(255, 255, 255, 0.6);
+    --primary: #6366f1;
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+[data-theme="dark"] {
+    /* Dark Mode */
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --primary: #818cf8;
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    transition: background 0.5s;
+}
+
+/* Glass Effect */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+/* --- LOGIN SCREEN --- */
+#login-container {
+    position: fixed; inset: 0;
+    display: flex; justify-content: center; align-items: center;
+    background: var(--bg-gradient);
+    z-index: 1000;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+#login-container:not(.active) { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.login-box { padding: 40px; width: 100%; max-width: 400px; text-align: center; }
+.login-box h2 { margin-bottom: 10px; font-weight: 700; }
+.login-box p { color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem; }
+
+.input-wrapper {
+    position: relative; margin-bottom: 15px;
+}
+.input-wrapper i {
+    position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted);
+}
+.input-wrapper input {
+    width: 100%; padding: 12px 12px 12px 40px;
+    border: 1px solid transparent; border-radius: 10px;
+    background: rgba(255,255,255,0.5); outline: none;
+    transition: 0.3s;
+}
+.input-wrapper input:focus { background: #fff; border-color: var(--primary); }
+
+#login-btn, .primary-btn, .submit-btn {
+    width: 100%; padding: 12px;
+    background: var(--primary); color: white;
+    border: none; border-radius: 10px;
+    font-weight: 600; cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+#login-btn:hover, .primary-btn:hover, .submit-btn:hover {
+    transform: translateY(-2px); filter: brightness(1.1);
+}
+.error-msg { color: #ef4444; margin-top: 10px; font-size: 0.9rem; min-height: 20px;}
+
+/* --- MAIN APP --- */
+#app-container {
+    display: none; max-width: 1200px; margin: 0 auto; padding: 20px;
+    animation: fadeIn 0.8s ease-out;
+}
+#app-container.show { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card-bg); backdrop-filter: blur(10px);
+    padding: 15px 30px; border-radius: 16px; margin-bottom: 40px;
+    border: 1px solid var(--card-border);
+}
+header .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+header .logo span { color: var(--text-main); }
+.header-controls { display: flex; align-items: center; gap: 15px; }
+.header-controls button {
+    background: rgba(255,255,255,0.2); border: 1px solid var(--card-border);
+    padding: 8px 12px; border-radius: 8px; cursor: pointer; color: var(--text-main);
+    transition: 0.3s;
+}
+.header-controls button:hover { background: var(--primary); color: white; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: end; margin-bottom: 25px; }
+.toolbar h1 { font-size: 2rem; margin-bottom: 5px; }
+.toolbar p { color: var(--text-muted); }
+.primary-btn { width: auto; padding: 10px 25px; display: flex; align-items: center; gap: 8px; }
+
+/* --- TASK GRID --- */
+.task-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px; padding-bottom: 50px;
+}
+
+.task-card {
+    padding: 20px; position: relative; transition: all 0.3s ease;
+    border-left: 5px solid transparent;
+}
+.task-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+.task-card h3 { font-size: 1.1rem; margin-bottom: 15px; line-height: 1.4; }
+
+.task-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 15px; font-size: 0.85rem; color: var(--text-muted);
+}
+
+.status-badge {
+    padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; color: #fff; text-transform: uppercase;
+}
+.status-Yangi { background: #3b82f6; border-left-color: #3b82f6; }
+.status-Jarayonda { background: #f59e0b; border-left-color: #f59e0b; }
+.status-Kelishildi { background: #8b5cf6; border-left-color: #8b5cf6; }
+.status-Bajarildi { background: #10b981; border-left-color: #10b981; }
+
+.card-actions {
+    border-top: 1px solid var(--card-border); padding-top: 15px;
+    display: flex; justify-content: flex-end; gap: 10px;
+}
+.icon-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 1.1rem; color: var(--text-muted); padding: 5px;
+    transition: 0.2s;
+}
+.icon-btn:hover { color: var(--primary); transform: scale(1.1); }
+.icon-btn.delete:hover { color: #ef4444; }
+
+/* --- MODAL --- */
+.modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+    justify-content: center; align-items: center; z-index: 2000;
+}
+.modal.active { display: flex; animation: fadeIn 0.3s; }
+.modal-content { width: 90%; max-width: 500px; padding: 30px; position: relative; }
+.close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; }
+.form-group input, .form-group select {
+    width: 100%; padding: 10px; border-radius: 8px;
+    border: 1px solid #ccc; background: rgba(255,255,255,0.8);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }

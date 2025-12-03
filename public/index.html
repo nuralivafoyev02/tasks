@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-container" class="active">
+        <div class="glass-card login-box">
+            <h2>Tizimga Kirish</h2>
+            <p>Boshqaruv paneliga xush kelibsiz</p>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="username" placeholder="Login">
+            </div>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="Parol">
+            </div>
+            <button id="login-btn">Kirish</button>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-cube"></i> Task<span>Master</span>
+            </div>
+            <div class="header-controls">
+                <span class="user-info">Nurali Vafoyev</span>
+                <button id="theme-toggle" title="Mavzuni o'zgartirish"><i class="fa-solid fa-moon"></i></button>
+                <button id="logout-btn" title="Chiqish"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </header>
+
+        <main>
+            <div class="toolbar">
+                <div class="toolbar-text">
+                    <h1>Mening Vazifalarim</h1>
+                    <p>Samaradorlikni nazorat qiling</p>
+                </div>
+                <button id="add-task-btn" class="primary-btn">
+                    <i class="fa-solid fa-plus"></i> Yangi Vazifa
+                </button>
+            </div>
+
+            <div id="task-list" class="task-grid">
+                </div>
+        </main>
+    </div>
+
+    <div id="task-modal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-modal">&times;</span>
+            <h2>Yangi Topshiriq</h2>
+            <form id="task-form">
+                <div class="form-group">
+                    <label>Vazifa nomi</label>
+                    <input type="text" id="t-title" required placeholder="Masalan: Hisobot tayyorlash">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Holati</label>
+                        <select id="t-status">
+                            <option value="Yangi">🔵 Yangi</option>
+                            <option value="Jarayonda">🟡 Jarayonda</option>
+                            <option value="Kelishildi">🟣 Kelishildi</option>
+                            <option value="Bajarildi">🟢 Bajarildi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Muddat</label>
+                        <input type="date" id="t-date" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Saqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
